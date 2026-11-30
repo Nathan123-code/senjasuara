@@ -46,6 +46,9 @@ jobs:
         run: npm ci
 
       - name: Build frontend assets
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: npm run build
 
       - name: Run tests
@@ -77,6 +80,9 @@ jobs:
           cache: npm
 
       - name: Build deployment assets
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: |
           composer install --no-dev --prefer-dist --no-interaction --no-progress --optimize-autoloader
           npm ci
