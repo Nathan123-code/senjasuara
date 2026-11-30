@@ -18,6 +18,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
 body {
     margin: 0;
@@ -35,6 +36,10 @@ button { cursor: pointer; }
 .header-link { color: var(--muted); font-size: 13px; text-decoration: none; }
 .header-link span { display: inline-block; margin-left: 5px; color: var(--orange); font-size: 17px; transition: transform .2s; }
 .header-link:hover span { transform: translate(2px, -2px); }
+.header-actions { display: flex; align-items: center; gap: 20px; }
+.header-user { max-width: 220px; overflow: hidden; color: var(--muted); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.header-login { padding: 8px 13px; border: 1px solid var(--line); border-radius: 7px; background: #fff; color: var(--ink); font-size: 11px; font-weight: 700; }
+.header-login:hover { border-color: var(--orange); color: var(--orange); }
 
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) 465px; align-items: center; gap: clamp(55px, 8vw, 135px); min-height: calc(100vh - 116px); padding: 30px 0 60px; }
 .eyebrow, .card-kicker { color: var(--orange); font-size: 11px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
@@ -103,20 +108,69 @@ h1 em { color: var(--orange); font-style: normal; }
 .footer-note { color: var(--muted); }
 .secure-icon { display: inline-grid; place-items: center; width: 15px; height: 15px; margin-right: 5px; border-radius: 50%; background: var(--lime); color: var(--ink); font-size: 9px; }
 
+.guestbook-section { padding: 74px 0 85px; border-top: 1px solid var(--line); }
+.guestbook-heading { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 32px; }
+.guestbook-heading h2 { margin: 8px 0; font-size: clamp(30px, 4vw, 46px); letter-spacing: -.07em; }
+.guestbook-heading p, .login-prompt p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.guestbook-mark { color: var(--orange); font-size: 30px; }
+.guestbook-layout { display: grid; grid-template-columns: minmax(250px, 340px) minmax(0, 1fr); align-items: start; gap: 30px; }
+.auth-card, .messages-panel { padding: 25px; border: 1px solid #e5e6df; border-radius: 14px; background: #fff; box-shadow: 0 15px 40px #1c2b200a; }
+.login-prompt { margin-bottom: 20px; }
+.login-prompt strong { display: block; margin-bottom: 7px; font-size: 14px; }
+.auth-form { display: grid; gap: 15px; }
+.google-auth-button { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 7px; background: #fff; color: var(--ink); font-size: 12px; font-weight: 700; transition: border-color .2s, background .2s; }
+.google-auth-button:hover { border-color: var(--orange); background: #fffaf8; }
+.google-auth-mark { display: block; width: 18px; height: 18px; flex: 0 0 auto; }
+.auth-divider { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 10px; }
+.auth-divider::before, .auth-divider::after { height: 1px; flex: 1; background: var(--line); content: ''; }
+.auth-form .submit-button { margin-top: 3px; }
+.auth-mode-toggle { justify-self: start; margin-top: 0; }
+.auth-user { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.auth-user p { margin: 0; overflow-wrap: anywhere; font-size: 12px; font-weight: 700; }
+.auth-user .text-button { flex: 0 0 auto; margin: 0; }
+.inline-feedback, .message-status { min-height: 18px; margin: 13px 0 0; color: #43834d; font-size: 11px; line-height: 1.5; }
+.inline-feedback:empty { display: none; }
+.inline-feedback.is-error, .message-status.is-error { color: var(--orange-dark); }
+.message-form { display: grid; gap: 12px; margin-bottom: 22px; }
+.message-form textarea, .message-editor textarea { width: 100%; min-height: 100px; padding: 12px 13px; resize: vertical; border: 1px solid var(--line); border-radius: 7px; outline: 0; color: var(--ink); font: inherit; font-size: 12px; line-height: 1.6; }
+.message-form textarea:focus, .message-editor textarea:focus { border-color: var(--orange); box-shadow: 0 0 0 3px #f2673d18; }
+.message-form textarea::placeholder { color: #abb2ac; }
+.message-form .inline-feedback { margin: 0; }
+.message-status { margin: 0 0 12px; color: var(--muted); }
+.message-list { display: grid; gap: 11px; }
+.message-card { padding: 17px 18px; border: 1px solid var(--line); border-radius: 9px; background: #fcfcf9; }
+.message-header { display: flex; align-items: baseline; justify-content: space-between; gap: 15px; }
+.message-author { font-size: 12px; }
+.message-date { color: var(--muted); font-size: 10px; }
+.message-content { margin: 10px 0 0; color: #46534b; font-size: 12px; line-height: 1.65; overflow-wrap: anywhere; white-space: pre-wrap; }
+.message-actions { display: flex; gap: 15px; margin-top: 12px; }
+.message-actions .text-button { margin: 0; }
+.message-empty { margin: 0; padding: 18px; border: 1px dashed var(--line); border-radius: 9px; color: var(--muted); font-size: 12px; text-align: center; }
+.message-editor { display: grid; gap: 10px; }
+.message-editor .text-button { justify-self: start; margin: 0; }
+
 @media (max-width: 850px) {
     .page-shell { padding: 0 6vw; }
     .hero { grid-template-columns: 1fr; gap: 48px; padding-top: 45px; }
     .hero-copy { max-width: 620px; }
     .registration-card { max-width: 540px; }
+    .guestbook-layout { grid-template-columns: 1fr; }
+    .auth-card { max-width: 540px; }
 }
 @media (max-width: 520px) {
     .site-header { padding-top: 22px; }
     .header-link { font-size: 11px; }
+    .header-actions { gap: 10px; }
+    .header-user { max-width: 125px; font-size: 9px; }
+    .header-login { padding: 7px 9px; }
     .hero { padding-top: 35px; }
     h1 { font-size: clamp(52px, 17vw, 78px); }
     .event-meta { flex-direction: column; gap: 17px; margin-top: 36px; }
     .artist-strip { flex-wrap: wrap; margin-top: 35px; }
     .registration-card { padding: 29px 20px 25px; }
+    .guestbook-section { padding: 52px 0 60px; }
+    .guestbook-heading { margin-bottom: 23px; }
+    .auth-card, .messages-panel { padding: 19px; }
     .field-grid { grid-template-columns: 1fr; gap: 13px; }
     .full-field { grid-column: auto; }
     .page-footer { gap: 20px; flex-direction: column; }
