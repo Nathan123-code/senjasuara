@@ -107,6 +107,7 @@ jobs:
           password: ${{ secrets.SSH_PASSWORD }}
           port: ${{ secrets.SSH_PORT || 22 }}
           source: /tmp/deploy.tar.gz
+          strip_components: 1
           target: /home/ourprojects-senjasuara/htdocs/senjasuara.ourprojects.my.id
 
       - name: Run Laravel deployment tasks
@@ -116,7 +117,9 @@ jobs:
           username: ${{ secrets.SSH_USERNAME }}
           password: ${{ secrets.SSH_PASSWORD }}
           port: ${{ secrets.SSH_PORT || 22 }}
+          script_stop: true
           script: |
+            set -e
             cd "/home/ourprojects-senjasuara/htdocs/senjasuara.ourprojects.my.id"
             tar -xzf deploy.tar.gz
             rm -f deploy.tar.gz
